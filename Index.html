@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="./Criativos/Icones/logo.png" type="image/x-icon">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Goodburger®</title>
+</head>
+
+<body
+  class="bg-[#3b0808] bg-[radial-gradient(#1a0303_1px,transparent_1px)] [background-size:6px_6px] bg-fixed min-h-screen text-white relative shadow-[inset_0_0_100px_rgba(0,0,0,0.8)]">
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center 
+            bg-[#3b0808] bg-[radial-gradient(#1a0303_1px,transparent_1px)] [background-size:6px_6px] 
+            transition-opacity duration-700 ease-out">
+    <div class="p-8 rounded-2xl bg-[#4a0d0d] border-2 border-dashed border-[#e29e36]/60 
+              shadow-[inset_0_2px_10px_rgba(0,0,0,0.8),0_20px_30px_rgba(0,0,0,0.7)] 
+              flex flex-col items-center gap-4">
+      <div class="w-12 h-12 border-4 border-[#260505] border-t-[#e29e36] rounded-full animate-spin"></div>
+      <p class="text-[#ffc849] font-black text-lg tracking-wide drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)]">
+        Apresentando Goodburger...
+      </p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="relative w-full h-44 sm:h-52 md:h-60 bg-zinc-950 overflow-hidden mb-6 shadow-lg z-20">
+    <img src="./Criativos/Imagens/Fundo.jpg" alt="Capa da Hamburgueria"
+      class="absolute inset-0 w-full h-full object-cover opacity-35 filter blur-[0.5px]" />
+
+    <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+      <div class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 overflow-hidden transition-all duration-300">
+        <img src="./Criativos/Icones/logo.png" alt="Logo Goodburger"
+          class="w-full h-full object-cover hover:scale-105 hover:rotate-6 transition-transform duration-300" />
+      </div>
+      <h1 class="text-xl p-1 sm:text-2xl font-extrabold text-[#e29e36] tracking-tight drop-shadow-md">
+        Goodburger®
+      </h1>
+      <p id="Horario" class="text-[#fffffc] p-1 bg-green-700 shadow-lg shadow-green-700/50 rounded-xl text-xs sm:text-sm">
+        Horário de funcionamento: Seg a Sex, 18h às 23h
+      </p>
+    </div>
+
+    <!-- BOTÃO FLUTUANTE DO CARRINHO -->
+    <button id="abrirCarrinho" class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 
+               bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:4px_4px] 
+               border-2 border-dashed border-[#e29e36]/70 rounded-full 
+               text-[#ffc849] font-black text-sm tracking-wide 
+               shadow-[inset_0_1px_4px_rgba(0,0,0,0.6),0_10px_25px_rgba(0,0,0,0.7)] 
+               hover:bg-[#611212] hover:border-[#ffc849] hover:scale-105 active:scale-95 
+               transition-all duration-300 cursor-pointer select-none">
+      🛒 <span class="drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">Carrinho</span> 
+      <span id="contadorCarrinho" class="flex items-center justify-center min-w-[22px] h-5 px-1.5 
+               bg-[#260505] text-[#ffc849] font-extrabold text-xs rounded-full 
+               border border-[#e29e36]/50 shadow-[inset_0_1px_3px_rgba(0,0,0,0.8)]">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- FILTRO DE CATEGORIAS -->
+    <section class="flex flex-col items-center justify-center p-4">
+      <h2 class="text-2xl sm:text-4xl font-bold font-serif text-[#e29e36] mb-4 drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)] tracking-wide">
+        Conheça nosso Cardápio
+      </h2>
+      <nav id="cardapio" class="flex gap-3 bg-[#260505] p-2 rounded-xl border border-[#e29e36]/30 shadow-[inset_0_2px_6px_rgba(0,0,0,0.8)]">
+        <button data-categoria="burguers"
+          class="cardapio text-[#ffc849] font-bold px-4 py-2 rounded-lg border border-dashed border-[#e29e36]/60 bg-[#4a0d0d] shadow-md hover:bg-[#611212] transition-all duration-300 cursor-pointer">
+          Burguers
+        </button>
+        <button data-categoria="porcoes"
+          class="cardapio text-[#ffc849]/70 font-semibold px-4 py-2 rounded-lg border border-transparent hover:text-[#ffc849] hover:bg-[#3b0808] transition-all duration-300 cursor-pointer">
+          Porções
+        </button>
+        <button data-categoria="bebidas"
+          class="cardapio text-[#ffc849]/70 font-semibold px-4 py-2 rounded-lg border border-transparent hover:text-[#ffc849] hover:bg-[#3b0808] transition-all duration-300 cursor-pointer">
+          Bebidas
+        </button>
+      </nav>
+    </section>
+
+    <!-- GRID DE PRODUTOS (Responsivo: 1 col mobile, 2 cols sm/md, 3 cols lg) -->
+    <section id="produtos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4 sm:p-6 max-w-7xl mx-auto justify-center">
+      
+      <!-- ==================== ABA 1: BURGUERS ==================== -->
+      
+      <!-- Subcategoria 1: Clássicos -->
+      <div data-categoria="burguers" class="col-span-full pb-2 mt-2">
+        <h3 class="text-2xl font-extrabold text-[#ffc849] flex items-center gap-2 drop-shadow-[0_1px_3px_rgba(0,0,0,1)] uppercase tracking-wider">
+          <span class="text-[#e29e36]">&rsaquo;</span> Clássicos
+        </h3>
+      </div>
+
+      <article data-categoria="burguers" class="relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Hamburguer.jpg" alt="Burguer Clássico" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Burguer Clássico</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Blend 160g, queijo cheddar derretido, alface fresca e tomate.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 22,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="1" data-nome="Burguer Clássico" data-preco="22.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="burguers" class="relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Hamburguer.jpg" alt="Cheeseburger Tradicional" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Cheeseburger Tradicional</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Blend 160g com camada dupla de queijo prato no pão brioche.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 20,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="2" data-nome="Cheeseburger Tradicional" data-preco="20.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="burguers" class="relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Hamburguer.jpg" alt="Burguer Salada Bacon" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Burguer Salada Bacon</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Blend 160g, bacon crocante, cheddar, alface, tomate e maionese.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 25,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="3" data-nome="Burguer Salada Bacon" data-preco="25.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Subcategoria 2: Especiais -->
+      <div data-categoria="burguers" class="col-span-full pb-2 mt-2">
+        <h3 class="text-2xl font-extrabold text-[#ffc849] flex items-center gap-2 drop-shadow-[0_1px_3px_rgba(0,0,0,1)] uppercase tracking-wider">
+          <span class="text-[#e29e36]">&rsaquo;</span> Especiais
+        </h3>
+      </div>
+
+      <article data-categoria="burguers" class="relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Hamburguer.jpg" alt="Burguer Duplo Bacon" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Burguer Duplo Bacon</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">2 Blends 160g, duplo cheddar, muito bacon crocante e molho BBQ.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 32,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="4" data-nome="Burguer Duplo Bacon" data-preco="32.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="burguers" class="relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Hamburguer.jpg" alt="Master Gorgonzola" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Master Gorgonzola</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Blend 180g, creme de gorgonzola artesanal e cebola caramelizada.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 28,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="5" data-nome="Master Gorgonzola" data-preco="28.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="burguers" class="relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Hamburguer.jpg" alt="Smash Costela BBQ" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Smash Costela BBQ</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">2 Smashes de costela 90g, queijo americano e molho barbecue artesanal.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 26,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="6" data-nome="Smash Costela BBQ" data-preco="26.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== ABA 2: PORÇÕES ==================== -->
+      
+      <!-- Subcategoria 1: Fritas -->
+      <div data-categoria="porcoes" class="col-span-full pb-2 mt-2 hidden">
+        <h3 class="text-2xl font-extrabold text-[#ffc849] flex items-center gap-2 drop-shadow-[0_1px_3px_rgba(0,0,0,1)] uppercase tracking-wider">
+          <span class="text-[#e29e36]">&rsaquo;</span> Fritas
+        </h3>
+      </div>
+
+      <article data-categoria="porcoes" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Fritas.jpg" alt="Batata Rústica Especial" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Batata Rústica Especial</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Porção de batatas cortes rústicos temperadas com alecrim e páprica.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 18,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="7" data-nome="Batata Rústica Especial" data-preco="18.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="porcoes" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Fritas.jpg" alt="Fritas Cheddar & Bacon" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Fritas Cheddar & Bacon</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Porção generosa coberta com molho cheddar cremoso e farofa de bacon.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 24,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="8" data-nome="Fritas Cheddar & Bacon" data-preco="24.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="porcoes" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Fritas.jpg" alt="Fritas Crinkle Trufadas" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Fritas Crinkle Trufadas</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Batatas onduladas crocantes com azeite trufado e parmesão ralado.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 26,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="9" data-nome="Fritas Crinkle Trufadas" data-preco="26.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Subcategoria 2: Petiscos -->
+      <div data-categoria="porcoes" class="col-span-full pb-2 mt-2 hidden">
+        <h3 class="text-2xl font-extrabold text-[#ffc849] flex items-center gap-2 drop-shadow-[0_1px_3px_rgba(0,0,0,1)] uppercase tracking-wider">
+          <span class="text-[#e29e36]">&rsaquo;</span> Petiscos
+        </h3>
+      </div>
+
+      <article data-categoria="porcoes" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Petisco.jpg" alt="Onion Rings Artesanais" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Onion Rings Artesanais</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Anéis de cebola empanados e super crocantes com maionese da casa.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 20,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="10" data-nome="Onion Rings Artesanais" data-preco="20.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="porcoes" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Petisco.jpg" alt="Nuggets de Frango Crocantes" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Nuggets Crocantes</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">10 unidades de empanados de frango artesanais com molho Honey Mustard.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 22,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="11" data-nome="Nuggets Crocantes" data-preco="22.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="porcoes" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Petisco.jpg" alt="Dadinhos de Tapioca" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Dadinhos de Tapioca</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Porção de dadinhos de tapioca com queijo coalho e geleia de pimenta.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 24,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="12" data-nome="Dadinhos de Tapioca" data-preco="24.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== ABA 3: BEBIDAS ==================== -->
+      
+      <!-- Subcategoria 1: Refrigerantes -->
+      <div data-categoria="bebidas" class="col-span-full pb-2 mt-2 hidden">
+        <h3 class="text-2xl font-extrabold text-[#ffc849] flex items-center gap-2 drop-shadow-[0_1px_3px_rgba(0,0,0,1)] uppercase tracking-wider">
+          <span class="text-[#e29e36]">&rsaquo;</span> Refrigerantes
+        </h3>
+      </div>
+
+      <article data-categoria="bebidas" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Refri.jpg" alt="Coca-Cola Lata 350ml" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Coca-Cola Lata 350ml</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Refrigerante Coca-Cola tradicional trincando de gelado.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 7,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="13" data-nome="Coca-Cola Lata 350ml" data-preco="7.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="bebidas" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Refri.jpg" alt="Guaraná Antarctica 350ml" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Guaraná Antarctica 350ml</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Refrigerante de guaraná tradicional super gelado.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 7,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="14" data-nome="Guaraná Antarctica 350ml" data-preco="7.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="bebidas" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Refri.jpg" alt="Sprite Lata 350ml" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Sprite Lata 350ml</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Refrigerante de limão Sprite trincando de gelado.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 7,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="15" data-nome="Sprite Lata 350ml" data-preco="7.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Subcategoria 2: Especiais -->
+      <div data-categoria="bebidas" class="col-span-full pb-2 mt-2 hidden">
+        <h3 class="text-2xl font-extrabold text-[#ffc849] flex items-center gap-2 drop-shadow-[0_1px_3px_rgba(0,0,0,1)] uppercase tracking-wider">
+          <span class="text-[#e29e36]">&rsaquo;</span> Especiais
+        </h3>
+      </div>
+
+      <article data-categoria="bebidas" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/LongNeck.png" alt="Suco de Laranja 500ml" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Suco de Laranja 500ml</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Suco 100% natural da fruta feito na hora sem adição de água.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 10,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="16" data-nome="Suco de Laranja 500ml" data-preco="10.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="bebidas" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/LongNeck.png" alt="Cerveja IPA Long Neck" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Cerveja IPA Long Neck</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Cerveja artesanal encorpada, lupulada e super refrescante.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 14,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="17" data-nome="Cerveja IPA Long Neck" data-preco="14.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article data-categoria="bebidas" class="hidden relative flex flex-col sm:flex-row gap-3 p-4 w-full 
+         bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+         rounded-xl border-2 border-dashed border-[#e29e36]/60 
+         shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_10px_20px_rgba(0,0,0,0.5)] 
+         transition-all duration-300 hover:scale-[1.01]">
+        <img src="./Criativos/Imagens/Refri.jpg" alt="Milkshake de Nutella 400ml" class="w-full sm:w-36 h-40 object-cover rounded-lg">
+        <div class="flex flex-col justify-between flex-1">
+          <div>
+            <h3 class="text-lg font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] tracking-tight">Milkshake Nutella 400ml</h3>
+            <p class="text-[#fce3b3]/90 text-sm font-medium leading-relaxed drop-shadow mt-1">Delicioso milkshake cremoso feito com sorvete artesanal e Nutella original.</p>
+          </div>
+          <div class="flex items-center gap-2 justify-between mt-3">
+            <span class="text-[#ffc849] font-extrabold text-lg drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">R$ 18,00</span>
+            <button class="btn-adicionar bg-[#e29e36] text-[#fffffc] font-bold px-3 py-1.5 rounded-lg hover:bg-[#ffc849] hover:text-[#260505] transition-colors duration-300 text-sm cursor-pointer"
+              data-id="18" data-nome="Milkshake Nutella 400ml" data-preco="18.00">
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="relative mt-12 py-6 text-center 
+               bg-[#1a4a25] bg-[radial-gradient(#0d2813_1px,transparent_1px)] [background-size:5px_5px] 
+               border-t-2 border-dashed border-[#e29e36]/60 
+               shadow-[inset_0_4px_12px_rgba(0,0,0,0.6)]">
+      <div class="max-w-7xl mx-auto px-4 space-y-2">
+        <h2 class="text-2xl font-black text-[#ffc849] drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)] tracking-wide">
+          Goodburger®
+        </h2>
+        <p class="text-[#fce3b3]/90 text-sm font-medium drop-shadow-sm">Telefone: (11) 91193-0073</p>
+        <p class="text-[#fce3b3]/90 text-sm font-medium drop-shadow-sm">Endereço: Rua Exemplo, 123 - Cidade, Estado</p>
+        <p class="text-[#fce3b3]/80 text-xs pt-2 border-t border-[#e29e36]/20 max-w-md mx-auto">
+          Desenvolvido por:
+          <a href="#" target="_blank" class="font-extrabold text-[#ffc849] hover:underline hover:text-white transition-colors">
+            Guilherme Cruz
+          </a>
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL CHECKOUT -->
+  <div id="popupCarrinho"
+    class="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center hidden z-50 transition-all duration-300">
+    <div id="caixaCarrinho" class="relative w-11/12 max-w-md p-6 rounded-2xl 
+              bg-[#4a0d0d] bg-[radial-gradient(#260505_1px,transparent_1px)] [background-size:5px_5px] 
+              border-2 border-dashed border-[#e29e36]/60 
+              shadow-[inset_0_2px_10px_rgba(0,0,0,0.8),0_20px_30px_rgba(0,0,0,0.7)]">
+      
+      <button id="fecharCarrinho" class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center 
+               text-[#e29e36] font-bold text-xl leading-none rounded-full 
+               bg-[#260505] border border-[#e29e36]/40 
+               hover:bg-[#e29e36] hover:text-[#260505] transition-all cursor-pointer shadow-md">
+        <span class="inline-block translate-y-[-1px]">&times;</span>
+      </button>
+
+      <!-- ETAPA 1: CARRINHO -->
+      <div id="etapaCarrinho">
+        <h2 class="text-2xl font-black text-[#ffc849] mb-4 drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)] tracking-wide">
+          Seu Carrinho
+        </h2>
+        <div id="itensCarrinho" class="space-y-3 max-h-60 overflow-y-auto pr-1"></div>
+        <div class="mt-6 pt-4 border-t-2 border-dashed border-[#e29e36]/40 flex justify-between items-center">
+          <div>
+            <span class="block text-xs text-[#fce3b3]/70 uppercase tracking-widest font-bold">Total</span>
+            <span class="text-xl font-black text-[#ffc849] drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">
+              R$ <span id="totalCarrinho">0,00</span>
+            </span>
+          </div>
+          <button id="btnIrParaCheckout" class="bg-[#e29e36] text-[#260505] font-black px-5 py-2.5 rounded-xl 
+                       border border-[#ffc849] shadow-[0_4px_10px_rgba(0,0,0,0.5)] 
+                       hover:bg-[#ffc849] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+            Avançar &rsaquo;
+          </button>
+        </div>
+      </div>
+
+      <!-- ETAPA 2: CHECKOUT -->
+      <div id="etapaCheckout" class="hidden">
+        <h2 class="text-2xl font-black text-[#ffc849] mb-4 drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)] tracking-wide">
+          Dados do Pedido
+        </h2>
+        <form id="formCheckout" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-[#fce3b3] mb-1 uppercase tracking-wider">Seu Nome *</label>
+            <input type="text" id="clienteNome" required placeholder="Ex: Guilherme Cruz"
+              class="w-full px-3 py-2 bg-[#260505] border border-[#e29e36]/40 rounded-lg text-sm text-[#ffc849] placeholder-[#e29e36]/40 focus:outline-none focus:border-[#ffc849]">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#fce3b3] mb-1 uppercase tracking-wider">Endereço de Entrega *</label>
+            <input type="text" id="clienteEndereco" required placeholder="Rua, Número, Bairro"
+              class="w-full px-3 py-2 bg-[#260505] border border-[#e29e36]/40 rounded-lg text-sm text-[#ffc849] placeholder-[#e29e36]/40 focus:outline-none focus:border-[#ffc849]">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#fce3b3] mb-1 uppercase tracking-wider">Forma de Pagamento *</label>
+            <select id="clientePagamento" required
+              class="w-full px-3 py-2 bg-[#260505] border border-[#e29e36]/40 rounded-lg text-sm text-[#ffc849] focus:outline-none focus:border-[#ffc849] cursor-pointer">
+              <option value="Pix">Pix (Chave ao entregar)</option>
+              <option value="Cartão de Crédito">Cartão de Crédito (Maquininha)</option>
+              <option value="Cartão de Débito">Cartão de Débito (Maquininha)</option>
+              <option value="Dinheiro">Dinheiro</option>
+            </select>
+          </div>
+          <div id="boxTroco" class="hidden">
+            <label class="block text-xs font-bold text-[#fce3b3] mb-1 uppercase tracking-wider">Troco para quanto?</label>
+            <input type="text" id="clienteTroco" placeholder="Ex: R$ 50,00"
+              class="w-full px-3 py-2 bg-[#260505] border border-[#e29e36]/40 rounded-lg text-sm text-[#ffc849] placeholder-[#e29e36]/40 focus:outline-none focus:border-[#ffc849]">
+          </div>
+          <div class="pt-4 border-t-2 border-dashed border-[#e29e36]/40 flex justify-between gap-2">
+            <button type="button" id="btnVoltarCarrinho"
+              class="px-4 py-2 bg-[#260505] text-[#e29e36] font-bold text-sm rounded-xl border border-[#e29e36]/40 hover:bg-[#3b0808] transition-all cursor-pointer">
+              &lsaquo; Voltar
+            </button>
+            <button type="submit"
+              class="flex-1 bg-emerald-700 text-[#fffffc] font-black px-4 py-2 rounded-xl border border-emerald-500/50 shadow-md hover:bg-emerald-600 transition-all cursor-pointer text-sm">
+              Enviar pelo WhatsApp 🚀
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="./JavaScript/Main.js"></script>
+</body>
+
+</html>
